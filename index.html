@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VICTOR | PORTFOLIO</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background: #1e1e1e;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+.badge-container {
+    display: inline;
+    white-space: normal;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.badge:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.badge-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.separator-text,
+.text-label {
+    display: inline;
+}
+
+/* Responsive: Stack on smaller screens if needed */
+@media (max-width: 768px) {
+    .badge-container {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    
+    .badge {
+        font-size: 0.85em;
+        padding: 3px 8px;
+    }
+    
+    .badge-icon {
+        width: 16px;
+        height: 16px;
+    }
+}
+    </style>
+    <style>
+               .annotation {
+            position: relative;
+            display: inline;
+            background-image: linear-gradient(90deg, 
+                transparent 0%, 
+                #ffffff 30%, 
+                #ffffff 50%, 
+                #ffffff 70%, 
+                transparent 100%);
+            background-size: 200% 3px;
+            background-repeat: no-repeat;
+            background-position: -100% 100%;
+            animation: slideUnderline 2s ease-in-out infinite;
+            padding-bottom: 4px;
+            text-shadow: 0 0 10px rgba(255, 107, 74, 0.5);
+            filter: drop-shadow(0 2px 8px rgba(255, 61, 31, 0.6));
+        }
+
+        /* Sliding underline animation */
+        @keyframes slideUnderline {
+            0% {
+                background-position: -100% 100%;
+            }
+            100% {
+                background-position: 200% 100%;
+            }
+        }
+
+        .annotation::after {
+            display: none;
+        }
+
+        .annotation::before {
+            display: none;
+        }
+
+        .annotation::before {
+            animation: traceBorder 3s linear infinite;
+        }
+    </style>
+    <style>
+              .contact-section {
+            max-width: 600px;
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: #ffffff;
+        }
+
+        .contact-item:hover .contact-text {
+            border-bottom-color: #ffffff;
+        }
+
+        .arrow {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover .arrow {
+            transform: translate(4px, -4px);
+        }
+
+        .contact-text {
+            border-bottom: 2px solid #b0b0b0;
+            padding-bottom: 2px;
+            transition: border-color 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .contact-section h2 {
+                font-size: 36px;
+            }
+
+            .contact-item {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <style>
+       /* Featured Repos Section */
+        .repos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .repo-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .repo-card:hover {
+            border-color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(240, 81, 56, 0.2);
+        }
+
+        .repo-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .repo-icon {
+            font-size: 20px;
+        }
+
+        .repo-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .repo-description {
+            color: #b0b0b0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .repo-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+            color: #808080;
+        }
+
+        .repo-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .language-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Recent Blogs Section */
+        .blogs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .blog-card {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            gap: 24px;
+        }
+
+        .blog-card:hover {
+            border-color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(240, 81, 56, 0.2);
+           
+        }
+
+        .blog-date {
+            font-size: 14px;
+            color: #808080;
+            min-width: 100px;
+        }
+
+        .blog-content {
+            flex: 1;
+        }
+
+        .blog-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .blog-excerpt {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .blog-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .blog-tag {
+            background: #2a2a2a;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            color: #b0b0b0;
+        }
+@media (max-width: 480px) {
+  .blog-title {
+    font-size: var(--fs-5);
+  }
+
+  .blog-excerpt {
+    font-size: var(--fs-7);
+  }
+
+  .blog-date,
+  .blog-tag {
+    font-size: var(--fs-8);
+  }
+}
+
+        /* Spotify embed card overrides */
+.music-container--spotify {
+  padding: 0;              /* remove big padding from the old design */
+  background: transparent; /* keep your page background */
+  border: none;
+  box-shadow: none;
+}
+
+/* Responsive wrapper */
+.spotify-embed {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  /* default aspect ratio for desktop */
+  aspect-ratio: 16 / 9;
+}
+
+/* Make iframe fill wrapper */
+.spotify-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tablet and small phones – a bit taller */
+@media (max-width: 1024px) {
+  .spotify-embed {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Very small phones – even taller so nothing gets cut */
+@media (max-width: 600px) {
+  .spotify-embed {
+    aspect-ratio: 3 / 5;
+  }
+}
+
+            .repos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-card {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+    </style>
+</head>
+
+
+<body>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="./assets/images/vic.png" alt="Victor Okiki" width="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Victor Okiki">Victor Okiki</h1>
+
+          <p class="title">Software Developer </p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+
+              <a href="mailto:hello@builtbyvic.com" class="contact-link">hello@builtbyvic.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+
+              <address> British Columbia, Canada</address>
+            </div>
+
+          </li>
+          
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="https://www.tiktok.com/@v.ict.or" class="social-link">
+              <ion-icon name="logo-tiktok"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://x.com/victorokiki" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://www.linkedin.com/in/victor-okiki" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!-- NAVBAR (fixed) -->
+  <nav class="navbar">
+    <ul class="navbar-list">
+      <li class="navbar-item">
+        <button class="navbar-link active" data-nav-link="about" type="button">About</button>
+      </li>
+
+      <li class="navbar-item">
+        <button class="navbar-link" data-nav-link="resume" type="button">Resume</button>
+      </li>
+
+      <li class="navbar-item">
+        <button class="navbar-link" data-nav-link="portfolio" type="button">Projects</button>
+      </li>
+
+      <li class="navbar-item">
+        <button class="navbar-link" data-nav-link="blog" type="button">Blog</button>
+      </li>
+
+      <li class="navbar-item">
+        <button class="navbar-link" data-nav-link="contact" type="button">Contact</button>
+      </li>
+    </ul>
+  </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+        <section class="about-text">
+          <p>
+           I’m a Software Developer with a Mechanical Engineering background, now advancing my studies in Sustainable Energy. My work is driven by a passion for building solutions that merge technology with clean energy to create long-lasting impact.
+            I mostly write <span class="badge">
+            <span class="badge-icon">
+                <svg width="20" height="20" viewBox="0 0 1000 1000">
+                    <linearGradient id="swiftGradient" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="1000" y2="500">
+                        <stop offset="0" stop-color="#F05138"/>
+                        <stop offset="1" stop-color="#C4452D"/>
+                    </linearGradient>
+                    <rect width="1000" height="1000" fill="url(#swiftGradient)"/>
+                    <path fill="#FFFFFF" d="M681 733c-95 63-233 55-355-20a422 422 0 0 1-75-60c72 30 157 28 232-3-84-47-157-122-206-204 58 52 132 100 213 138-79-71-146-162-193-253 86 92 196 178 310 241 6 3 11 4 15 4 27-83-2-178-69-249 129 64 217 172 217 296 0 58-19 112-54 156-11 14-24 27-40 38z"/>
+                </svg>
+            </span>
+            <span>Swift</span>
+        </span>,
+        
+        <span class="badge">
+            <span class="badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <ellipse cx="12" cy="12" rx="10" ry="5.5" fill="#777BB4"/>
+                    <text x="12" y="15" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle">php</text>
+                </svg>
+            </span>
+            <span>PHP</span>
+        </span>,
+         
+        <span class="badge">
+            <span class="badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="2" width="20" height="20" rx="2" fill="#F7DF1E"/>
+                    <text x="12" y="17" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#323330" text-anchor="middle">JS</text>
+                </svg>
+            </span>
+            <span>JavaScript</span>
+        </span>,
+        
+        <span class="badge">
+            <span class="badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="2" width="20" height="20" rx="2" fill="#3178C6"/>
+                    <text x="12" y="17" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">TS</text>
+                </svg>
+            </span>
+            <span>TypeScript</span>
+        </span>,
+        
+        <span class="text-label">and</span>
+        
+        <span class="badge">
+            <span class="badge-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <defs>
+                        <linearGradient id="pythonBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#387EB8"/>
+                            <stop offset="100%" style="stop-color:#366994"/>
+                        </linearGradient>
+                        <linearGradient id="pythonYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFE873"/>
+                            <stop offset="100%" style="stop-color:#FFC331"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Blue snake (top-left) -->
+                    <path d="M12 3C9.5 3 7.5 3 6 3.3c-1.8 0.4-2 1.2-2 2.7v2h6v0.7H4c-1.2 0-2.3 0.7-2.6 2.1-0.4 1.6-0.4 2.6 0 4.3 0.3 1.2 0.9 2.1 2.1 2.1h1.4v-1.9c0-1.4 1.2-2.5 2.6-2.5h6c1.2 0 2-0.9 2-2.1V6c0-1.1-0.9-2-2-2.7C13 3.1 12.5 3 12 3zm-3.3 1.2c0.4 0 0.7 0.4 0.7 0.8 0 0.4-0.3 0.8-0.7 0.8-0.4 0-0.7-0.4-0.7-0.8 0-0.4 0.3-0.8 0.7-0.8z" fill="url(#pythonBlue)"/>
+                    <!-- Yellow snake (bottom-right) -->
+                    <path d="M19.4 8.8h-1.4v1.8c0 1.5-1.2 2.6-2.6 2.6h-6c-1.1 0-2 0.9-2 2v5.7c0 1.1 0.9 1.7 2 2 1.3 0.4 2.6 0.4 6 0 2-0.3 2-0.9 2-2v-2.3h-6v-0.7h8.3c1.2 0 1.6-0.8 2-2.1 0.4-1.4 0.4-2.7 0-4.3-0.3-1.2-0.9-2.1-2-2.1zm-3.3 12c0.4 0 0.7 0.4 0.7 0.8 0 0.4-0.3 0.8-0.7 0.8-0.4 0-0.7-0.4-0.7-0.8 0-0.4 0.3-0.8 0.7-0.8z" fill="url(#pythonYellow)"/>
+                </svg>
+
+            </span>
+            <span>Python</span>
+        </span>. My focus is to always build digital experiences that feel natural, intuitive, and effortless for users. 
+ 
+          <p>
+            Beyond tech, I’m the Co-Founder of <span class="annotation">FESAC (Feed, Educate & Save a Child).</span>
+Fesac thrives on different ventures such as Construction, Automobiles, Gadgets, Exchange, and Shortlets Rentals. We fund initiatives that give back to society. Every business win becomes an opportunity to support a child in need and that mission drives everything we do.
+          </p>
+
+          <p>
+   As a freelance developer, I help individuals and businesses bring their ideas to life. From simple landing pages to full-scale products, I’ve worked with a wide range of clients and I’m happy to deliver results that are clean, fast, and effective.
+          </p>
+
+<p>
+  You can explore some of my projects here, and I will also be writing my stories here as I advance.
+</p>
+<div class="contact-section">
+        <h3>Contact me</h3>
+        <br>
+        <div class="contact-links">
+            <a href="mailto:hello@builtbyvic.com" class="contact-item">
+                <span class="arrow">↗</span>
+                <span style="font-size: 14px;" class="contact-text">hello@builtbyvic.com</span>
+            </a>
+            <a href="https://calendly.com/fesac/meet-with-victor" class="contact-item">
+                <span class="arrow">↗</span>
+                <span style="font-size: 14px;" class="contact-text">Book a meeting</span>
+            </a>
+            <a href="https://www.linkedin.com/in/victor-okiki/" class="contact-item">
+                <span class="arrow">↗</span>
+                <span style="font-size: 14px;" class="contact-text">Connect with me</span>
+            </a>
+  <div style="transform: scale(0.55); transform-origin: left top;">
+        <script 
+            type="text/javascript"
+            src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
+            data-name="bmc-button"
+            data-slug="fesac"
+            data-color="#5F7FFF"
+            data-emoji=""
+            data-font="Arial"
+            data-text="Donate a Coffee for Fesac Charity"
+            data-outline-color="#000000"
+            data-font-color="#ffffff"
+            data-coffee-color="#FFDD00">
+        </script>
+    </div>
+        </div>
+    </div>
+        </section>
+          
+          <!-- Tech Stack-->
+           <section id="stack">
+  <h2 style="color: white; margin-top: 40px;">Tech Stack</h2>
+  <br>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <img src="assets/images/Bootstrap_logo.svg.png" alt="Bootstrap" class="stack-icon">
+      <span class="stack-name">Bootstrap</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/CSS3.png" alt="CSS3" class="stack-icon">
+      <span class="stack-name">CSS3</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/expressjs.svg" alt="Express" class="stack-icon">
+      <span class="stack-name">Express</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/firebase.png" alt="Firebase" class="stack-icon">
+      <span class="stack-name">Firebase</span>
+    </div>
+
+
+    <div class="stack-card">
+      <img src="assets/images/git.png" alt="Git" class="stack-icon">
+      <span class="stack-name">Git</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/mongo.svg" alt="MongoDB" class="stack-icon">
+      <span class="stack-name">MongoDB</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/next-js.svg" alt="NextJS" class="stack-icon">
+      <span class="stack-name">NextJS</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/node.png" alt="NodeJS" class="stack-icon">
+      <span class="stack-name">NodeJS</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/sass.png" alt="Sass" class="stack-icon">
+      <span class="stack-name">Sass</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/vue.png" alt="Semantic UI" class="stack-icon">
+      <span class="stack-name">VueJs</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/tw.png" alt="TailwindCSS" class="stack-icon">
+      <span class="stack-name">TailwindCSS</span>
+    </div>
+
+    <div class="stack-card">
+      <img src="assets/images/wp.png" alt="WordPress" class="stack-icon">
+      <span class="stack-name">WordPress</span>
+    </div>
+  </div>
+</section>
+<br>
+<!-- Repo -->
+<section id="repos">
+            <h2 style="color: white;">Featured Repos</h2>
+            <br>
+            <div class="repos-grid">
+                <a href="#" class="repo-card">
+                    <div class="repo-header">
+                        <span class="repo-icon">📦</span>
+                        <h3 class="repo-name">My Portfolio</h3>
+                    </div>
+                    <p class="repo-description">
+                        My personal portfolio website built with modern web technologies. Features smooth animations and responsive design.
+                    </p>
+                    <div class="repo-footer">
+                        <div class="repo-stat">
+                            <span class="language-dot" style="background: #F7DF1E;"></span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>⭐</span>
+                            <span>42</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>🔀</span>
+                            <span>8</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="repo-card">
+                    <div class="repo-header">
+                        <span class="repo-icon">🚀</span>
+                        <h3 class="repo-name">Energy Dashboard</h3>
+                    </div>
+                    <p class="repo-description">
+                        Real-time energy monitoring dashboard for sustainable energy projects.
+                    </p>
+                    <div class="repo-footer">
+                        <div class="repo-stat">
+                            <span class="language-dot" style="background: #3178C6;"></span>
+                            <span>TypeScript</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>⭐</span>
+                            <span>128</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>🔀</span>
+                            <span>23</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="repo-card">
+                    <div class="repo-header">
+                        <span class="repo-icon">🔧</span>
+                        <h3 class="repo-name">Swift Development</h3>
+                    </div>
+                    <p class="repo-description">
+                        A collection of Swift utilities and helper functions for iOS development. Open source and well-documented.
+                    </p>
+                    <div class="repo-footer">
+                        <div class="repo-stat">
+                            <span class="language-dot" style="background: #F05138;"></span>
+                            <span>Swift</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>⭐</span>
+                            <span>87</span>
+                        </div>
+                        <div class="repo-stat">
+                            <span>🔀</span>
+                            <span>15</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+<br>
+        <!-- Recent Blogs Section -->
+        <section id="blogs">
+            <h2 style="color: white;">Recent Blogs</h2>
+            <br>
+            <div class="blogs-list">
+                <a href="#" class="blog-card">
+                    <div class="blog-date">Dec 06, 2025</div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Building Sustainable Tech: My Journey into Clean Energy</h3>
+                        <p class="blog-excerpt">
+                            Exploring how software development intersects with sustainable energy solutions, and why this matters for the future of technology.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Clean Energy</span>
+                            <span class="blog-tag">Software</span>
+                            <span class="blog-tag">Career</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="blog-card">
+                    <div class="blog-date">Dec 06, 2025</div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Swift vs React Native: A Developer's Perspective</h3>
+                        <p class="blog-excerpt">
+                            A detailed comparison of building native iOS apps with Swift versus using React Native for cross-platform development.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Swift</span>
+                            <span class="blog-tag">React Native</span>
+                            <span class="blog-tag">Mobile Dev</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="#" class="blog-card">
+                    <div class="blog-date">Dec 06, 2025</div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">The Power of TypeScript in Modern Web Development</h3>
+                        <p class="blog-excerpt">
+                            Why TypeScript has become essential for building scalable applications, and how it improves code quality and developer experience.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">TypeScript</span>
+                            <span class="blog-tag">Web Dev</span>
+                            <span class="blog-tag">Best Practices</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+<br>
+     <!-- What I’m listening to — Spotify version -->
+<section id="music">
+  <h2 style="color: white;">What I'm listening to</h2>
+  <br>
+
+  <div class="music-container music-container--spotify">
+    <div class="spotify-embed">
+      <iframe
+        src="https://open.spotify.com/embed/playlist/2pAjiauwc7WXdG3EVCNfXy?utm_source=generator&theme=0"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      ></iframe>
+    </div>
+  </div>
+</section>
+        <!--
+          - service
+        -->
+
+      </article>
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume">
+
+        <header>
+          <h2 class="h2 article-title">Resume</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Education</h3>
+          </div>
+
+          <ol class="timeline-list">
+<li class="timeline-item">
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img 
+      src="assets/images/sfu logo.jpeg" 
+      alt="Simon Fraser University" 
+      style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+    >
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Simon Fraser University (SFU)</h4>
+  </div>
+
+  <span>Master of Engineering (MEng), Sustainable Energy Engineering</span>
+  <span>Sept 2025 - Present</span>
+
+  <p class="timeline-text" style="margin-bottom: 10px;">
+    <strong style="font-weight:700; text-decoration: underline;">Focus areas:</strong> Sustainable systems, energy technology, decarbonization solutions.
+  </p>
+
+  <p class="timeline-text">
+    <strong style="font-weight:700; text-decoration: underline;">Technical skills:</strong> Machine Learning, Python, Data Analysis, Energy Modeling, Engineering Design.
+  </p>
+
+</li>
+
+
+<li class="timeline-item">
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img 
+      src="assets/images/lmu.jpeg" 
+      alt="Landmark University" 
+      style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+    >
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Landmark University (LMU)</h4>
+  </div>
+
+  <span>Bachelor of Engineering (BEng), Mechanical Engineering</span>
+  <span>Sept 2017 – Aug 2022</span>
+
+  <p class="timeline-text" style="margin-bottom: 10px;">
+    <strong style="font-weight:700; text-decoration: underline;">Focus areas:</strong> Thermodynamics, Fluid Mechanics, Renewable Energy Systems, Manufacturing Technology, and Materials Science.
+  </p>
+
+  <p class="timeline-text">
+    <strong style="font-weight:700; text-decoration: underline;">Technical skills:</strong> MATLAB, AutoCAD, SolidWorks, Project Management.
+  </p>
+
+</li>
+
+
+  <li class="timeline-item">
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img 
+      src="assets/images/Fa.jpeg" 
+      alt="Faith Academy" 
+      style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"
+    >
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Faith Academy</h4>
+  </div>
+
+  <span>WAEC – SSCE (Senior School Certificate Examination)</span>
+  <span>Aug 2011 – Aug 2017</span>
+
+  <p class="timeline-text" style="margin-bottom: 10px;">
+    <strong style="font-weight:700; text-decoration: underline;">Focus areas:</strong> Technical Drawing, Introductory Technology, Workshop Technology, Basic Engineering Principles, Mechanics, and Applied Sciences.
+  </p>
+
+  <p class="timeline-text">
+    <strong style="font-weight:700; text-decoration: underline;">Technical skills:</strong> Orthographic and isometric drawing, Blueprint/diagram interpretation, Dimensioning and drafting accuracy, Basic design principles.
+  </p>
+
+</li>
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Experience</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="assets/images/NG.webp" alt="Sperry Marine" style="width: 40px;height: 40px;border-radius: 50%;object-fit:cover;">
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Northropgrumman Sperry Marine</h4>
+  </div>
+
+  <span>Machine Learning Engineer</span>
+  <span>Sept 2025 - Present</span>
+
+  <p class="timeline-text" style="margin-bottom: 12px;">
+    <strong style="font-weight:700; text-decoration: underline;">Roles & Responsibilities:</strong>
+  </p>
+
+  <ul class="timeline-text" style="padding-left: 20px;">
+  <li>➤ Designed, trained, and deployed machine learning models for navigation safety, vessel performance prediction, and route optimization.</li>
+  <li>➤ Built automated data pipelines and real-time anomaly detection systems using large-scale maritime sensor, GPS, and radar data.</li>
+  <li>➤ Collaborated with software and marine engineering teams to integrate ML models into onboard navigation systems and ensure robust performance in real-world conditions.</li>
+  </ul>
+
+</li>
+
+            <li class="timeline-item">
+
+ <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="assets/images/FITC.jpeg" alt="FITC" style="width: 40px;height: 40px;border-radius: 50%;object-fit:cover;">
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Financial Institution Training Center</h4>
+  </div>
+
+  <span>Governance and Legal Officer</span>
+  <span>Jan 2023 - Oct 2025</span>
+
+  <p class="timeline-text" style="margin-bottom: 12px;">
+    <strong style="font-weight:700; text-decoration: underline;">Roles & Responsibilities:</strong>
+  </p>
+
+  <ul class="timeline-text" style="padding-left: 20px;">
+    <li>➤ Supported FITC board members and executives on governance, compliance, and strategic advisory matters.</li>
+  <li>➤ Developed governance frameworks, managed legal documentation, and ensured regulatory compliance to strengthen organizational transparency.</li>
+  <li>➤ Worked closely with CBN, NDIC, and Nigerian banks on confidential regulatory matters and sector-wide policy initiatives.</li>
+  </ul>
+
+</li>
+ <li class="timeline-item">
+
+ <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="assets/images/testgorilla_logo.jpeg" alt="TestGorilla" style="width: 40px;height: 40px;border-radius: 50%;object-fit:cover;">
+    <h4 class="h4 timeline-item-title" style="margin: 0;">TestGorilla</h4>
+  </div>
+
+  <span>Customer Success Manager</span>
+  <span>Aug 2022 - Nov 2022</span>
+
+  <p class="timeline-text" style="margin-bottom: 12px;">
+    <strong style="font-weight:700; text-decoration: underline;">Roles & Responsibilities:</strong>
+  </p>
+
+  <ul class="timeline-text" style="padding-left: 20px;">
+   <li>➤ Supported client onboarding and delivered training on the TestGorilla platform.</li>
+  <li>➤ Built strong client relationships and tailored assessment solutions to their hiring needs.</li>
+  <li>➤ Resolved inquiries quickly, ensuring high customer satisfaction and smooth platform usage.</li>
+  </ul>
+</li>
+          </ol>
+
+        </section>
+
+           <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Community Impact</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <img src="assets/images/fesac.jpeg" alt="Fesac" style="width: 40px;height: 40px;border-radius: 50%;object-fit:cover;">
+    <h4 class="h4 timeline-item-title" style="margin: 0;">Fesac Charity Foundation</h4>
+  </div>
+
+  <span>Volunteer</span>
+  <span>Jan 2022 - Present</span>
+
+  <p class="timeline-text" style="margin-bottom: 12px;">
+    <strong style="font-weight:700; text-decoration: underline;">Roles & Responsibilities:</strong>
+  </p>
+
+  <ul class="timeline-text" style="padding-left: 20px;">
+ <li>➤ Provided strategic leadership to drive the foundation’s mission and long-term impact across underserved communities.</li>
+ <li>➤ Led fundraising initiatives to secure financial support for community development projects.</li>
+ <li>➤ Coordinated and supported initiatives that improved education, welfare, and social programs.</li>
+
+  </ul>
+          </ol>
+
+        </section>
+
+
+      </article>
+
+
+
+
+
+      <!--
+        - #Project
+      -->
+
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">Projects</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="project-list">
+
+            <li class="project-item  active">
+              <a href="https://www.jetronticket.com">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/Jetron.png" alt="jetron" loading="lazy">
+                </figure>
+
+               <h3 class="project-title">Jetron Ticket</h3>
+
+                <p class="project-category">Event Ticketing Platform</p>
+                <br>
+                <p style="display: inline-block;background: #1a1a1a;color: #ffffff;padding: 12px 22px;border-radius: 12px;font-size: 12px;line-height: 1.4;max-width: 500px;"> Jetron Ticket is a modern ticketing platform designed to simplify event access. It allows users to browse events, purchase tickets securely, and receive instant digital passes, while giving organizers an efficient system for managing attendees.</p>
+
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="https://www.brigow.com/">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/Brigow.png" alt="Brigow" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Brigow </h3>
+
+                <p class="project-category">Real Estate Platform</p>
+                 <br>
+                <p style="display: inline-block;background: #1a1a1a;color: #ffffff;padding: 12px 22px;border-radius: 12px;font-size: 12px;line-height: 1.4;max-width: 500px;"> Brigow is a real estate platform focused on short-let rentals. It simplifies property discovery, makes booking and transactions easy, and connects guests, hosts, and agents through a modern, user-friendly system.</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="https://www.biddy.ng/">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/Biddy.png" alt="Biddy" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Biddy</h3>
+
+                <p class="project-category">Marketplace Platform</p>
+                <br>
+                <p style="display: inline-block;background: #1a1a1a;color: #ffffff;padding: 12px 22px;border-radius: 12px;font-size: 12px;line-height: 1.4;max-width: 500px;"> Enjoy seamless shopping and exciting bidding, all in one place.
+Welcome to Biddy.ng, Nigeria’s foremost online marketplace.</p>
+              </a>
+            </li>
+
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <article class="blog" data-page="blog">
+
+        <header>
+          <h2 class="h2 article-title">Blog</h2>
+        </header>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/404.png" alt="Under Construction" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">Coming Soon</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2025-12-06">Updating...</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">My Blog Is Under Construction</h3>
+
+                  <p class="blog-text">
+                     I'm currently working on my blog section. Soon, I'll be sharing posts on tech, trading, crypto, business, cheatsheets, and more.  
+        Check back soon for updates!
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+
+          </ul>
+          <br>
+          <!-- Elfsight Twitter Feed | Untitled Twitter Feed -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-ac27856f-49a2-44ea-80fa-63d14489a321" data-elfsight-app-lazy></div>
+ <!-- Elfsight Visitor Counter | Untitled Visitor Counter -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-80d92dba-e3cb-4fb2-99c2-1e5d7584ff12" data-elfsight-app-lazy></div>
+  
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+
+        <header>
+          <h2 class="h2 article-title">Contact Form</h2>
+        </header>
+
+        <section class="contact-form">
+
+          <form action="https://api.web3forms.com/submit" method="POST" class="form" data-form>
+<input type="hidden" name="access_key" value="a475e524-f8a0-4a2a-9e82-4355407f5b8b">
+<!-- FIXED REDIRECT URL -->
+<input type="hidden" name="redirect" value="https://builtbyvic.com/contact/thankyou.html">
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+
+           <button class="form-btn" type="submit" data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+<a href="https://wa.me/1234567890" 
+   class="whatsapp-float" 
+   target="_blank"
+   aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16 0C7.164 0 0 7.164 0 16c0 2.835.741 5.493 2.038 7.801L0 32l8.359-2.006A15.909 15.909 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm8.219 22.45c-.349.982-2.049 1.8-2.819 1.914-.748.11-1.718.165-2.772-.174-.64-.206-1.46-.48-2.51-.94-4.394-1.93-7.258-6.39-7.478-6.682-.217-.291-1.794-2.392-1.794-4.562s1.135-3.24 1.539-3.682c.402-.44.88-.55 1.174-.55.294 0 .587.003.845.015.27.013.635-.103.992.756.366.88 1.252 3.05 1.362 3.272.11.221.183.48.037.771-.146.294-.22.477-.439.734-.22.256-.461.573-.66.768-.22.22-.448.458-.193.897.256.44 1.135 1.869 2.434 3.028 1.672 1.491 3.08 1.954 3.517 2.175.44.22.695.183.952-.11.256-.294 1.1-1.283 1.393-1.723.294-.44.588-.367 1.027-.22.44.146 2.783 1.313 3.263 1.553.477.237.794.367.908.568.11.22.11 1.26-.239 2.242z"/>
+    </svg>
+</a>
+
+<style>
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    .whatsapp-float svg {
+        width: 22px;
+        height: 22px;
+    }
+}
+</style>
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navLinks = Array.from(document.querySelectorAll("[data-nav-link]"));
+      const pages = Array.from(document.querySelectorAll("[data-page]"));
+
+      if (!navLinks.length || !pages.length) {
+        console.warn("Navbar or pages not found:", navLinks.length, pages.length);
+        return;
+      }
+
+      function showPage(key) {
+        // show/hide pages
+        pages.forEach(page => {
+          if ((page.dataset.page || "").trim().toLowerCase() === key) page.classList.add("active");
+          else page.classList.remove("active");
+        });
+
+        // toggle active on nav items
+        navLinks.forEach(link => {
+          const linkKey = (link.dataset.navLink || "").trim().toLowerCase();
+          if (linkKey === key) link.classList.add("active");
+          else link.classList.remove("active");
+        });
+
+        // optional: scroll to top
+        window.scrollTo(0, 0);
+      }
+
+      // attach handlers
+      navLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+          // if any nav is an <a> you might want to prevent default here
+          if (link.tagName.toLowerCase() === "a") e.preventDefault();
+
+          const key = (link.dataset.navLink || "").trim().toLowerCase();
+          if (!key) return console.warn("Nav link missing data-nav-link:", link);
+          showPage(key);
+
+          // update URL hash without pushing history entry (optional)
+          try { history.replaceState(null, "", `#${key}`); } catch (err) { /* ignore */ }
+        });
+      });
+
+      // initial: choose page from hash, or active nav, or first page
+      const hashKey = (location.hash && location.hash.replace("#", "").trim().toLowerCase()) || null;
+      const activeNav = navLinks.find(n => n.classList.contains("active"));
+      const activeKey = activeNav ? (activeNav.dataset.navLink || "").trim().toLowerCase() : null;
+      const initial = hashKey || activeKey || (pages[0].dataset.page || "").trim().toLowerCase();
+      showPage(initial);
+    });
+  </script>
+
+ 
+
+  
+</body>
+
+</html>
